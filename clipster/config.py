@@ -14,7 +14,7 @@ POLL_INTERVAL = 0.5
 
 # Global hotkey to open the clipboard history window
 # Format used by pynput: combination of Key names and characters
-HOTKEY = "<ctrl>+<alt>+v" if platform.system() == "Windows" else "<cmd>+v"
+HOTKEY = "<ctrl>+<alt>+v"
 
 # Database file location (cross-platform)
 
