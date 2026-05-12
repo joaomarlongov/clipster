@@ -3,6 +3,7 @@ System tray icon with context menu.
 """
 
 import logging
+from pathlib import Path
 
 from PyQt6.QtWidgets import QSystemTrayIcon, QMenu
 from PyQt6.QtGui import QIcon, QPixmap, QColor, QPainter
@@ -10,9 +11,14 @@ from PyQt6.QtCore import QSize, Qt
 
 logger = logging.getLogger(__name__)
 
+# To use a custom icon, replace this file (PNG or SVG, ideally 64x64):
+_ICON_PATH = Path(__file__).parent.parent / "assets" / "icon.png"
+
 
 def _make_icon() -> QIcon:
-    """Generate a simple clipboard icon programmatically (no image file needed)."""
+    if _ICON_PATH.exists():
+        return QIcon(str(_ICON_PATH))
+    # Fallback: draw icon programmatically if file is missing
     pixmap = QPixmap(QSize(32, 32))
     pixmap.fill(Qt.GlobalColor.transparent)
     painter = QPainter(pixmap)
