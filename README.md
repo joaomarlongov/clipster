@@ -2,6 +2,8 @@
 
 A cross-platform clipboard manager — like Windows+V, but open source. Supports text and images.
 
+![Clipster screenshot](docs/screenshot.png)
+
 ## Features
 
 - Clipboard history (stores last 200 items)
@@ -88,7 +90,33 @@ clipster/
 
 ## Contributing
 
-PRs are welcome! Please open an issue first to discuss what you'd like to change.
+Contributions are welcome! Here's how to get started:
+
+1. **Fork** the repo and clone your fork
+2. Create a branch: `git checkout -b feat/my-feature`
+3. Set up the dev environment:
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate   # Windows: .venv\Scripts\activate
+   pip install -e .
+   ```
+4. Make your changes and test locally: `.venv/bin/clipster`
+5. Open a **Pull Request** with a clear description of what and why
+
+### Good first issues / ideas
+
+- [ ] Windows tray icon support improvements
+- [ ] macOS autostart via launchd
+- [ ] Configurable hotkey via settings UI
+- [ ] Custom icon support via config file
+- [ ] Pinned/favourite clipboard entries
+- [ ] Export history to file
+
+If you're planning a larger change, **open an issue first** so we can discuss the approach before you invest time in it.
+
+### Custom icon
+
+To swap the tray icon, replace `clipster/assets/icon.png` with any PNG or SVG (64×64 recommended). No code changes needed.
 
 ## License
 
